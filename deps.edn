@@ -3,5 +3,6 @@
         ring/ring-jetty-adapter {:mvn/version "1.11.0"}
         metosin/reitit {:mvn/version "0.7.0"}}
  :paths ["src" "resources"]
- :aliases {:build {:deps {io.github.clojure/tools.build {:mvn/version "0.10.0"}}
+ :aliases {:run {:main-opts ["-m" "clojure-deps.core"]}
+           :build {:deps {io.github.clojure/tools.build {:mvn/version "0.10.0"}}
                    :ns-default build}}}

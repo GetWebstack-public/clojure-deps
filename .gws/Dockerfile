@@ -1,12 +1,7 @@
-FROM clojure:tools-deps-alpine AS build
+FROM clojure:tools-deps-alpine
 WORKDIR /app
-COPY deps.edn build.clj .
+COPY deps.edn .
 RUN clojure -P
 COPY src ./src
-RUN clojure -T:build uber
-
-FROM eclipse-temurin:17-jre-alpine
-WORKDIR /app
-COPY --from=build /app/target/app.jar app.jar
 EXPOSE 3000
-CMD ["java", "-jar", "app.jar"]
+CMD ["clojure", "-M:run"]
