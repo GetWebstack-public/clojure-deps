@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: clojure-deps
+  namespace: clojure-deps
+  labels:
+    app: clojure-deps
+spec:
+  type: ClusterIP
+  selector:
+    app: clojure-deps
+  ports:
+  - port: 80
+    targetPort: 3000
+    protocol: TCP
+    name: http
