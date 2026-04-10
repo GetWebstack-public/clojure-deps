@@ -1,6 +1,9 @@
 {
   "name": "clojure-deps",
   "version": "1.0.0",
+  "registry": {
+    "mode": "local"
+  },
   "services": [
     {
       "name": "clojure-deps",
